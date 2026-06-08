@@ -111,7 +111,7 @@ export default function Publications() {
           </h1>
           <div style={{ width: "48px", height: "1px", background: S.gold, marginBottom: "48px" }} />
           <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: "15px", lineHeight: 1.9, color: S.muted, maxWidth: "560px" }}>
-            Peer-reviewed research in immunology, autoimmunity, and women's health. The science
+            Peer-reviewed research on rare diseases. The science
             that informs the questions still worth asking.
           </p>
         </motion.div>
