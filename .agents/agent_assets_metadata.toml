@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "JjdAN7oSeFnwxviRL3xVY"
+uri = "file://Bio-Journey-Lab-export.zip"
+type = "unspecified"
+title = "Bio-Journey-Lab — Full Project Export"
