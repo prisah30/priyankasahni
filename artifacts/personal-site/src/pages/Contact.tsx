@@ -13,7 +13,7 @@ const S = {
 
 const SERIF = "'Cormorant Garamond', serif";
 
-const CALENDLY_URL = "https://calendly.com/sahni-priyanka30";
+const CALENDLY_URL = "https://calendly.com/sahni-priyanka30/30min";
 
 const inView = {
   initial: { opacity: 0, y: 28 },
@@ -134,7 +134,6 @@ export default function Contact() {
         <div style={{ display: "flex", alignItems: "center", gap: "32px" }}>
           <NavLink href="/publications">Publications</NavLink>
           <NavLink href="/contact">Contact</NavLink>
-          <NavLink href="https://www.instagram.com/alilbitpri" external>@alilbitpri</NavLink>
         </div>
       </nav>
 

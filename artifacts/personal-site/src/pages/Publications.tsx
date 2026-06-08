@@ -20,31 +20,30 @@ const inView = {
   transition: { duration: 0.9, ease: "easeOut" },
 };
 
-// ── UPDATE THESE WITH YOUR ACTUAL PAPER DETAILS ──
 const papers = [
   {
     id: 1,
-    year: "2019",
-    journal: "Journal of Immunology Research",
-    type: "Original Research",
-    title: "Your First Paper Title Goes Here",
-    authors: "Sahni P., et al.",
+    year: "2025",
+    journal: "Journal of Cystic Fibrosis",
+    type: "Conference Abstract",
+    title: "An LC-MS Method for Detection of CFTR Protein In Vitro and In Pulmonary Tissues",
+    authors: "Meng H., Hsu T.-L., Ceballos Diaz C., Fesseha R., Sahni P., Sherman S., Li S., Cefalu J., Chen J., Kharitonov V., Lockhart D.J., Couch J.A., Weinberg M., Clark H.",
     abstract:
-      "Replace this with your actual abstract. This should be a concise summary of the paper's background, methods, findings, and conclusions — typically 150–250 words.",
-    doi: "10.XXXX/your.doi.here",
-    link: "#",
+      "CFTR protein quantification in biological matrices remains a critical challenge in evaluating the pharmacodynamic response to CFTR modulator therapies. This study describes the development and application of a liquid chromatography–mass spectrometry (LC-MS) method enabling sensitive, reproducible detection of CFTR protein both in vitro and in pulmonary tissue samples. The method provides a robust analytical platform for preclinical and translational studies, supporting the characterisation of CFTR expression levels and modulation across experimental models of cystic fibrosis.",
+    doi: "10.1016/j.jcf.2025.03.067",
+    link: "https://www.sciencedirect.com/science/article/abs/pii/S1569199325001638",
   },
   {
     id: 2,
-    year: "2022",
-    journal: "Autoimmunity Reviews",
-    type: "Review Article",
-    title: "Your Second Paper Title Goes Here",
-    authors: "Sahni P., et al.",
+    year: "2025",
+    journal: "American Journal of Respiratory and Critical Care Medicine",
+    type: "Conference Abstract",
+    title: "Development of an Inhalation LNP Therapy for the Treatment of Lung Disease in A1AT-Deficiency Disorder, Utilizing an A1AT KO Ferret Model",
+    authors: "Chen J., Sahni P., Fakhari S., Shilotri M., Hsu T.-L., Ceballos-Diaz C., Tejera B., et al.",
     abstract:
-      "Replace this with your actual abstract. This should be a concise summary of the paper's background, methods, findings, and conclusions — typically 150–250 words.",
-    doi: "10.XXXX/your.doi.here",
-    link: "#",
+      "Alpha-1 antitrypsin (A1AT) deficiency is a hereditary disorder that leads to progressive lung disease through unopposed neutrophil elastase activity. This study presents the development of an inhaled lipid nanoparticle (LNP) platform designed to deliver A1AT replacement therapy directly to the pulmonary compartment. Using an A1AT knockout ferret model that closely recapitulates the human disease phenotype, the work evaluates the pharmacokinetics, biodistribution, and therapeutic efficacy of the inhalation LNP formulation, offering a promising non-invasive route for addressing the underlying protein deficiency at the site of pathology.",
+    doi: "10.1164/ajrccm.2025.211.abstracts.a3055",
+    link: "https://academic.oup.com/ajrccm/article/211/Supplement_1/A3055/8332814",
   },
 ];
 
@@ -98,7 +97,6 @@ export default function Publications() {
         <div style={{ display: "flex", alignItems: "center", gap: "32px" }}>
           <NavLink href="/publications">Publications</NavLink>
           <NavLink href="/contact">Contact</NavLink>
-          <NavLink href="https://www.instagram.com/alilbitpri" external>@alilbitpri</NavLink>
         </div>
       </nav>
 

@@ -110,16 +110,6 @@ export default function Home() {
           <Link href="/contact" style={navLinkStyle} onMouseEnter={hoverGold} onMouseLeave={unhoverMuted}>
             Contact
           </Link>
-          <a
-            href="https://www.instagram.com/alilbitpri"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={navLinkStyle}
-            onMouseEnter={hoverGold}
-            onMouseLeave={unhoverMuted}
-          >
-            @alilbitpri
-          </a>
         </div>
       </nav>
 
