@@ -137,20 +137,38 @@ export default function Contact() {
         </div>
       </nav>
 
-      {/* HERO */}
-      <section style={{ padding: "160px 40px 80px", maxWidth: "900px", margin: "0 auto" }}>
+      {/* HERO — split layout */}
+      <section style={{ padding: "140px 40px 80px", maxWidth: "1100px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr auto", gap: "80px", alignItems: "center" }}>
         <motion.div {...inView}>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.35em", textTransform: "uppercase", color: S.gold, fontWeight: 300, marginBottom: "24px" }}>
             Contact
           </p>
-          <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: "clamp(44px, 6vw, 90px)", lineHeight: 1.0, color: S.cream, margin: "0 0 36px", letterSpacing: "-0.01em" }}>
+          <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: "clamp(44px, 5.5vw, 86px)", lineHeight: 1.0, color: S.cream, margin: "0 0 36px", letterSpacing: "-0.01em" }}>
             Every experiment<br />starts with a<br />conversation.
           </h1>
           <div style={{ width: "48px", height: "1px", background: S.gold, marginBottom: "48px" }} />
-          <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: "15px", lineHeight: 1.9, color: S.muted, maxWidth: "520px" }}>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 300, fontSize: "15px", lineHeight: 1.9, color: S.muted, maxWidth: "420px" }}>
             Whether you want to talk science, explore a collaboration, or just say hello —
             my inbox is always open.
           </p>
+        </motion.div>
+
+        {/* Portrait */}
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1.1, delay: 0.3, ease: "easeOut" }}
+          style={{ flexShrink: 0 }}
+        >
+          <div style={{ position: "relative", width: "clamp(200px, 22vw, 320px)" }}>
+            {/* thin gold border offset */}
+            <div style={{ position: "absolute", top: "14px", left: "14px", right: "-14px", bottom: "-14px", border: `1px solid ${S.gold}`, opacity: 0.35 }} />
+            <img
+              src="/priyanka.jpg"
+              alt="Priyanka Sahni"
+              style={{ position: "relative", width: "100%", display: "block", objectFit: "cover", aspectRatio: "3/4", filter: "grayscale(15%)" }}
+            />
+          </div>
         </motion.div>
       </section>
 
