@@ -17,7 +17,7 @@ export function DnaTreeHero() {
       />
       <section style={{ position: "relative", width: "100%", height: "100vh", overflow: "hidden", background: S.bg }}>
         <img
-          src="/dna-tree.png"
+          src="/__mockup/dna-tree.png"
           alt="DNA Tree"
           style={{
             position: "absolute",
