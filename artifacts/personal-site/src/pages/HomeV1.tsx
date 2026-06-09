@@ -202,7 +202,7 @@ export default function Home() {
               {[
                 "Preclinical R&D",
                 "Assay Design & R&D Operations",
-                "Immunology & Autoimmunity",
+                "Immunology",
                 "Product Formulation & Development",
                 "Customer Acquisition & Sales",
                 "Consumer Brand Building",
