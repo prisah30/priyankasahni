@@ -8,40 +8,90 @@ const S = {
   muted: "#8a8070",
 };
 
-const ANNOTATIONS = [
+// Each beat: zoom target + annotation
+// translate values shift which part of the tree fills the frame
+// (positive ty shifts image down → shows upper part; negative → shows lower)
+const BEATS = [
   {
+    // Wide establishing shot — no annotation
+    label: null, detail: null,
+    transform: "scale(1.08) translateY(0%)",
+    hold: 2200,
+    transition: "transform 2.8s ease-in-out",
+  },
+  {
+    // Zoom into roots (bottom of tree)
     label: "Roots",
     detail: "Family. Genes. Gratitude for where I come from.",
-    top: "66%", left: "50%", tx: "-50%",
+    transform: "scale(2.4) translateY(-18%)",
+    hold: 4000,
+    transition: "transform 2.8s ease-in-out",
+    annotationPos: { bottom: "30%", left: "50%", transform: "translateX(-50%)" },
   },
   {
+    // Zoom into DNA trunk (centre)
     label: "The Double Helix",
     detail: "A career built at the bench — in the language of life itself.",
-    top: "42%", left: "72%", tx: "0%",
+    transform: "scale(2.2) translateY(0%)",
+    hold: 4000,
+    transition: "transform 2.8s ease-in-out",
+    annotationPos: { top: "38%", right: "8%" },
   },
   {
+    // Zoom into branches (top of tree)
     label: "Branches",
     detail: "Growth. Curiosity. I thrive in what challenges me.",
-    top: "10%", left: "50%", tx: "-50%",
+    transform: "scale(2.2) translateY(16%)",
+    hold: 4000,
+    transition: "transform 2.8s ease-in-out",
+    annotationPos: { top: "16%", left: "50%", transform: "translateX(-50%)" },
   },
 ];
 
 export function DnaTreeHero() {
-  const [beat, setBeat]   = useState(0);
-  const [shown, setShown] = useState(true);
+  const [beatIdx, setBeatIdx] = useState(0);
+  const [annVisible, setAnnVisible] = useState(false);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setShown(false);
-      setTimeout(() => {
-        setBeat(b => (b + 1) % (ANNOTATIONS.length + 1));
-        setShown(true);
-      }, 700);
-    }, 4200);
-    return () => clearInterval(id);
+    let cancelled = false;
+
+    async function runCycle(idx: number) {
+      if (cancelled) return;
+      setBeatIdx(idx);
+      setAnnVisible(false);
+
+      const beat = BEATS[idx];
+
+      // Show annotation after zoom settles
+      const annotationDelay = beat.label ? 1800 : 0;
+      const annTimer = setTimeout(() => {
+        if (!cancelled) setAnnVisible(true);
+      }, annotationDelay);
+
+      // Hold, then advance
+      const holdTimer = setTimeout(() => {
+        if (!cancelled) {
+          clearTimeout(annTimer);
+          setAnnVisible(false);
+          setTimeout(() => {
+            if (!cancelled) runCycle((idx + 1) % BEATS.length);
+          }, 500);
+        }
+      }, beat.hold + (beat.label ? annotationDelay : 0));
+
+      return () => {
+        cancelled = true;
+        clearTimeout(annTimer);
+        clearTimeout(holdTimer);
+      };
+    }
+
+    const cleanup = runCycle(0);
+    return () => { cancelled = true; };
   }, []);
 
-  const ann = beat < ANNOTATIONS.length ? ANNOTATIONS[beat] : null;
+  const beat = BEATS[beatIdx];
+  const ann  = beat.label ? beat : null;
 
   return (
     <div style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -50,70 +100,42 @@ export function DnaTreeHero() {
         rel="stylesheet"
       />
       <style>{`
-        /*
-          Spinning layer trick:
-          - Static image provides the background texture
-          - Spinning image uses mix-blend-mode: multiply + high contrast
-            so only the near-black tree elements are visible as they rotate;
-            near-white background areas multiply away to reveal the static layer
-        */
-        @keyframes spinTree {
-          from { transform: perspective(1400px) rotateY(0deg); }
-          to   { transform: perspective(1400px) rotateY(360deg); }
-        }
-        .spin-layer {
-          animation: spinTree 20s linear infinite;
+        .tree-img {
+          transition: var(--img-transition);
           transform-origin: center center;
           will-change: transform;
         }
         @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(6px); }
-          to   { opacity: 1; transform: translateY(0); }
+          from { opacity: 0; transform: translateY(8px) translateX(var(--ann-tx, 0px)); }
+          to   { opacity: 1; transform: translateY(0)  translateX(var(--ann-tx, 0px)); }
         }
       `}</style>
 
       <section style={{
         position: "relative", width: "100%", height: "100vh",
-        overflow: "hidden",
-        /* approximate grayscale of the sepia image background */
-        background: "#b8b2a6",
+        overflow: "hidden", background: S.bg,
       }}>
 
-        {/* ── Layer 1: static background image ── */}
-        <img
-          src="/__mockup/dna-tree.png"
-          alt=""
-          aria-hidden
-          style={{
-            position: "absolute", inset: 0,
-            width: "100%", height: "100%",
-            objectFit: "cover", objectPosition: "center",
-            filter: "grayscale(100%) brightness(0.96)",
-          }}
-        />
+        {/* Image — pans & zooms via CSS transition */}
+        <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+          <img
+            className="tree-img"
+            src="/__mockup/dna-tree.png"
+            alt="Tree of Life"
+            style={{
+              width: "100%", height: "100%",
+              objectFit: "cover", objectPosition: "center",
+              filter: "grayscale(100%)",
+              transform: beat.transform,
+              transition: beat.transition,
+            } as React.CSSProperties}
+          />
+        </div>
 
-        {/* ── Layer 2: spinning tree only ──
-            mix-blend-mode: multiply makes the near-white sepia background
-            multiply against the static layer (disappears) while the near-black
-            tree elements remain visible as they rotate.
-            High contrast pushes tree → black, background → white.        */}
-        <img
-          className="spin-layer"
-          src="/__mockup/dna-tree.png"
-          alt="Spinning Tree of Life"
-          style={{
-            position: "absolute", inset: 0,
-            width: "100%", height: "100%",
-            objectFit: "cover", objectPosition: "center",
-            filter: "grayscale(100%) contrast(6) brightness(0.55)",
-            mixBlendMode: "multiply",
-          }}
-        />
-
-        {/* Gradient — dark bottom for text, barely touches the top */}
+        {/* Gradient overlay */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(to bottom, rgba(10,10,10,0.18) 0%, rgba(10,10,10,0.12) 38%, rgba(10,10,10,0.55) 65%, rgba(10,10,10,0.97) 100%)",
+          background: "linear-gradient(to bottom, rgba(10,10,10,0.25) 0%, rgba(10,10,10,0.15) 35%, rgba(10,10,10,0.55) 65%, rgba(10,10,10,0.97) 100%)",
         }} />
 
         {/* Nav */}
@@ -134,41 +156,38 @@ export function DnaTreeHero() {
           </div>
         </nav>
 
-        {/* Floating annotation — pure text, no frame */}
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none",
-          opacity: ann && shown ? 1 : 0,
-          transition: "opacity 0.7s ease",
-        }}>
-          {ann && (
-            <div style={{
+        {/* Floating annotation — no frame, pure text */}
+        {ann && (
+          <div
+            style={{
               position: "absolute",
-              top: ann.top, left: ann.left,
-              transform: `translateX(${ann.tx})`,
+              ...ann.annotationPos,
+              pointerEvents: "none",
+              opacity: annVisible ? 1 : 0,
+              transition: "opacity 0.8s ease",
               textAlign: "center",
-              maxWidth: "220px",
-              animation: "fadeUp 0.7s ease forwards",
+              maxWidth: "240px",
+            }}
+          >
+            <p style={{
+              fontSize: "9px", letterSpacing: "0.38em",
+              textTransform: "uppercase", color: S.gold,
+              margin: "0 0 8px", fontWeight: 400,
+              textShadow: "0 0 20px rgba(0,0,0,1)",
             }}>
-              <p style={{
-                fontSize: "9px", letterSpacing: "0.38em",
-                textTransform: "uppercase", color: S.gold,
-                margin: "0 0 8px", fontWeight: 400,
-                textShadow: "0 0 20px rgba(0,0,0,0.9)",
-              }}>
-                {ann.label}
-              </p>
-              <div style={{ width: "24px", height: "1px", background: S.gold, opacity: 0.45, margin: "0 auto 10px" }} />
-              <p style={{
-                fontFamily: SERIF, fontStyle: "italic", fontWeight: 300,
-                fontSize: "14px", color: "rgba(240,235,224,0.85)",
-                margin: 0, lineHeight: 1.55,
-                textShadow: "0 2px 18px rgba(0,0,0,0.95)",
-              }}>
-                {ann.detail}
-              </p>
-            </div>
-          )}
-        </div>
+              {ann.label}
+            </p>
+            <div style={{ width: "24px", height: "1px", background: S.gold, opacity: 0.4, margin: "0 auto 10px" }} />
+            <p style={{
+              fontFamily: SERIF, fontStyle: "italic", fontWeight: 300,
+              fontSize: "14px", color: "rgba(240,235,224,0.88)",
+              margin: 0, lineHeight: 1.6,
+              textShadow: "0 2px 18px rgba(0,0,0,0.95)",
+            }}>
+              {ann.detail}
+            </p>
+          </div>
+        )}
 
         {/* Bottom hero content */}
         <div style={{
