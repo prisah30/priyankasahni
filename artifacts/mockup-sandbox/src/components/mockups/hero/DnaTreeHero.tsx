@@ -122,6 +122,7 @@ export function DnaTreeHero() {
               width: "100%", height: "100%",
               objectFit: "cover", objectPosition: "center",
               filter: "grayscale(100%)",
+              opacity: 0.55,
               transform: beat.transform,
               transition: beat.transition,
             } as React.CSSProperties}
