@@ -141,8 +141,11 @@ export default function Home() {
           }}
         >
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 1.6 }}>
-            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.35em", textTransform: "uppercase", color: S.gold, fontWeight: 300, marginBottom: "12px" }}>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.35em", textTransform: "uppercase", color: S.gold, fontWeight: 300, marginBottom: "6px" }}>
               Scientist, Founder, Builder
+            </p>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "9px", letterSpacing: "0.28em", textTransform: "uppercase", color: S.muted, fontWeight: 300, marginBottom: "12px" }}>
+              Building at South Park Commons
             </p>
             <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: "clamp(44px, 6vw, 88px)", lineHeight: 1.0, color: S.cream, margin: 0, letterSpacing: "-0.01em" }}>
               Priyanka<br />Sahni
