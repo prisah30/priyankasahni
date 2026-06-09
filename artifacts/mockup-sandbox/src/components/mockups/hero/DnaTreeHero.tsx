@@ -13,37 +13,33 @@ const S = {
 // (positive ty shifts image down → shows upper part; negative → shows lower)
 const BEATS = [
   {
-    // Wide establishing shot — no annotation
     label: null, detail: null,
-    transform: "scale(1.08) translateY(0%)",
-    hold: 2200,
-    transition: "transform 2.8s ease-in-out",
+    transform: "scale(1.05) translateY(0%)",
+    hold: 2500,
+    transition: "transform 5s ease-in-out",
   },
   {
-    // Zoom into roots (bottom of tree)
     label: "Roots",
     detail: "Family. Genes. Gratitude for where I come from.",
-    transform: "scale(2.4) translateY(-18%)",
-    hold: 4000,
-    transition: "transform 2.8s ease-in-out",
+    transform: "scale(1.12) translateY(-4%)",
+    hold: 5000,
+    transition: "transform 5s ease-in-out",
     annotationPos: { bottom: "30%", left: "50%", transform: "translateX(-50%)" },
   },
   {
-    // Zoom into DNA trunk (centre)
     label: "The Double Helix",
     detail: "A career built at the bench — in the language of life itself.",
-    transform: "scale(2.2) translateY(0%)",
-    hold: 4000,
-    transition: "transform 2.8s ease-in-out",
+    transform: "scale(1.12) translateY(0%)",
+    hold: 5000,
+    transition: "transform 5s ease-in-out",
     annotationPos: { top: "38%", right: "8%" },
   },
   {
-    // Zoom into branches (top of tree)
     label: "Branches",
     detail: "Growth. Curiosity. I thrive in what challenges me.",
-    transform: "scale(2.2) translateY(16%)",
-    hold: 4000,
-    transition: "transform 2.8s ease-in-out",
+    transform: "scale(1.12) translateY(4%)",
+    hold: 5000,
+    transition: "transform 5s ease-in-out",
     annotationPos: { top: "16%", left: "50%", transform: "translateX(-50%)" },
   },
 ];
