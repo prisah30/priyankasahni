@@ -29,11 +29,12 @@ export function DnaTreeHero() {
             filter: "grayscale(100%)",
           }}
         />
+        {/* lighter overlay so the image shows through */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(to bottom, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.35) 40%, rgba(10,10,10,0.82) 70%, rgba(10,10,10,0.98) 100%)",
+            background: "linear-gradient(to bottom, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.42) 40%, rgba(10,10,10,0.72) 68%, rgba(10,10,10,0.96) 100%)",
           }}
         />
 
@@ -51,36 +52,60 @@ export function DnaTreeHero() {
           </div>
         </nav>
 
-        {/* Hero text */}
+        {/* Hero content */}
         <div
           style={{
             position: "absolute",
             bottom: 0,
             left: 0,
             right: 0,
-            padding: "0 40px 56px",
+            padding: "0 40px 52px",
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "40px",
+            gridTemplateColumns: "auto 1fr",
+            gap: "36px",
             alignItems: "end",
           }}
         >
-          <div>
-            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.35em", textTransform: "uppercase", color: S.gold, fontWeight: 300, marginBottom: "12px" }}>
-              Scientist, Founder, Builder
-            </p>
-            <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: "clamp(44px, 6vw, 88px)", lineHeight: 1.0, color: S.cream, margin: 0, letterSpacing: "-0.01em" }}>
-              Priyanka<br />Sahni
-            </h1>
+          {/* Portrait */}
+          <div style={{ flexShrink: 0, paddingBottom: "4px" }}>
+            <img
+              src="/__mockup/priyanka.jpg"
+              alt="Priyanka Sahni"
+              style={{
+                width: "72px",
+                height: "72px",
+                borderRadius: "50%",
+                objectFit: "cover",
+                objectPosition: "center top",
+                border: `1.5px solid ${S.gold}`,
+                opacity: 0.92,
+                filter: "grayscale(20%)",
+              }}
+            />
           </div>
 
-          <div style={{ textAlign: "right" }}>
-            <p style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 300, fontSize: "clamp(20px, 2.4vw, 36px)", lineHeight: 1.35, color: S.cream, marginBottom: "16px" }}>
-              The most important discoveries<br />
-              begin with noticing what<br />
-              others overlook.
-            </p>
-            <div style={{ width: "40px", height: "1px", background: S.gold, marginLeft: "auto" }} />
+          {/* Text block */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", alignItems: "end" }}>
+            <div>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.35em", textTransform: "uppercase", color: S.gold, fontWeight: 300, marginBottom: "8px" }}>
+                Scientist · Founder · Builder
+              </p>
+              <h1 style={{ fontFamily: SERIF, fontWeight: 500, fontSize: "clamp(44px, 6vw, 84px)", lineHeight: 1.0, color: S.cream, margin: "0 0 12px", letterSpacing: "-0.01em" }}>
+                Priyanka<br />Sahni
+              </h1>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", fontWeight: 300, color: S.muted, letterSpacing: "0.04em", margin: 0, lineHeight: 1.6 }}>
+                Biotech researcher & founder<br />based in San Francisco
+              </p>
+            </div>
+
+            <div style={{ textAlign: "right" }}>
+              <p style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 300, fontSize: "clamp(18px, 2.2vw, 32px)", lineHeight: 1.4, color: S.cream, marginBottom: "16px" }}>
+                The most important discoveries<br />
+                begin with noticing what<br />
+                others overlook.
+              </p>
+              <div style={{ width: "40px", height: "1px", background: S.gold, marginLeft: "auto" }} />
+            </div>
           </div>
         </div>
       </section>
