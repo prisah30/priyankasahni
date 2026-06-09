@@ -232,9 +232,9 @@ export function DnaTreeHero() {
                 fontSize: "clamp(16px, 1.9vw, 27px)", lineHeight: 1.5,
                 color: S.cream, marginBottom: "16px",
               }}>
-                I carry my roots.<br />
-                I work in the language of life.<br />
-                I grow toward what challenges me.
+                Deeply rooted.<br />
+                Relentlessly growing.<br />
+                Unbothered by the storm.
               </p>
               <div style={{ width: "40px", height: "1px", background: S.gold, marginLeft: "auto" }} />
             </div>
