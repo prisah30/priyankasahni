@@ -168,17 +168,17 @@ export function DnaTreeHero() {
             <p style={{
               fontSize: "9px", letterSpacing: "0.38em",
               textTransform: "uppercase", color: S.gold,
-              margin: "0 0 8px", fontWeight: 400,
-              textShadow: "0 0 20px rgba(0,0,0,1)",
+              margin: "0 0 8px", fontWeight: 700,
+              textShadow: "0 0 8px #000, 0 0 16px #000, 0 2px 4px #000",
             }}>
               {ann.label}
             </p>
-            <div style={{ width: "24px", height: "1px", background: S.gold, opacity: 0.4, margin: "0 auto 10px" }} />
+            <div style={{ width: "24px", height: "1px", background: S.gold, opacity: 0.8, margin: "0 auto 10px" }} />
             <p style={{
-              fontFamily: SERIF, fontStyle: "italic", fontWeight: 300,
-              fontSize: "14px", color: "rgba(240,235,224,0.88)",
+              fontFamily: SERIF, fontStyle: "italic", fontWeight: 400,
+              fontSize: "15px", color: "#fff",
               margin: 0, lineHeight: 1.6,
-              textShadow: "0 2px 18px rgba(0,0,0,0.95)",
+              textShadow: "0 0 8px #000, 0 2px 12px #000, 0 0 24px #000",
             }}>
               {ann.detail}
             </p>
