@@ -116,7 +116,7 @@ export function DnaTreeHero() {
         <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
           <img
             className="tree-img"
-            src="/__mockup/dna-tree2.png"
+            src="/__mockup/dna-tree3.png"
             alt="Tree of Life"
             style={{
               width: "100%", height: "100%",
