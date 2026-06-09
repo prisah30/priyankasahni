@@ -17,7 +17,7 @@ const ANNOTATIONS = [
   {
     label: "The Double Helix",
     detail: "A career built at the bench — in the language of life itself.",
-    top: "44%", left: "74%", tx: "0%",
+    top: "42%", left: "72%", tx: "0%",
   },
   {
     label: "Branches",
@@ -50,54 +50,70 @@ export function DnaTreeHero() {
         rel="stylesheet"
       />
       <style>{`
-        /* Spin the tree on its Y-axis — full 360° turntable */
+        /*
+          Spinning layer trick:
+          - Static image provides the background texture
+          - Spinning image uses mix-blend-mode: multiply + high contrast
+            so only the near-black tree elements are visible as they rotate;
+            near-white background areas multiply away to reveal the static layer
+        */
         @keyframes spinTree {
-          from { transform: perspective(1200px) scale(1.18) rotateY(0deg); }
-          to   { transform: perspective(1200px) scale(1.18) rotateY(360deg); }
+          from { transform: perspective(1400px) rotateY(0deg); }
+          to   { transform: perspective(1400px) rotateY(360deg); }
         }
-        .spin-tree {
-          animation: spinTree 22s linear infinite;
+        .spin-layer {
+          animation: spinTree 20s linear infinite;
           transform-origin: center center;
           will-change: transform;
         }
         @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(8px); }
+          from { opacity: 0; transform: translateY(6px); }
           to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
 
-      <section style={{ position: "relative", width: "100%", height: "100vh", overflow: "hidden", background: S.bg }}>
+      <section style={{
+        position: "relative", width: "100%", height: "100vh",
+        overflow: "hidden",
+        /* approximate grayscale of the sepia image background */
+        background: "#b8b2a6",
+      }}>
 
-        {/* Spinning tree */}
-        <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-          <img
-            className="spin-tree"
-            src="/__mockup/dna-tree.png"
-            alt="Tree of Life"
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "center center",
-              filter: "grayscale(100%)",
-            }}
-          />
-        </div>
+        {/* ── Layer 1: static background image ── */}
+        <img
+          src="/__mockup/dna-tree.png"
+          alt=""
+          aria-hidden
+          style={{
+            position: "absolute", inset: 0,
+            width: "100%", height: "100%",
+            objectFit: "cover", objectPosition: "center",
+            filter: "grayscale(100%) brightness(0.96)",
+          }}
+        />
 
-        {/* Watermark mask — radial dark patch over the centre of the image */}
-        <div style={{
-          position: "absolute",
-          top: "42%", left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "220px", height: "60px",
-          background: "radial-gradient(ellipse at center, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0) 100%)",
-          pointerEvents: "none",
-        }} />
+        {/* ── Layer 2: spinning tree only ──
+            mix-blend-mode: multiply makes the near-white sepia background
+            multiply against the static layer (disappears) while the near-black
+            tree elements remain visible as they rotate.
+            High contrast pushes tree → black, background → white.        */}
+        <img
+          className="spin-layer"
+          src="/__mockup/dna-tree.png"
+          alt="Spinning Tree of Life"
+          style={{
+            position: "absolute", inset: 0,
+            width: "100%", height: "100%",
+            objectFit: "cover", objectPosition: "center",
+            filter: "grayscale(100%) contrast(6) brightness(0.55)",
+            mixBlendMode: "multiply",
+          }}
+        />
 
-        {/* Gradient overlay */}
+        {/* Gradient — dark bottom for text, barely touches the top */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "linear-gradient(to bottom, rgba(10,10,10,0.28) 0%, rgba(10,10,10,0.22) 35%, rgba(10,10,10,0.60) 65%, rgba(10,10,10,0.97) 100%)",
+          background: "linear-gradient(to bottom, rgba(10,10,10,0.18) 0%, rgba(10,10,10,0.12) 38%, rgba(10,10,10,0.55) 65%, rgba(10,10,10,0.97) 100%)",
         }} />
 
         {/* Nav */}
@@ -118,7 +134,7 @@ export function DnaTreeHero() {
           </div>
         </nav>
 
-        {/* Floating annotation — no frame, pure text */}
+        {/* Floating annotation — pure text, no frame */}
         <div style={{
           position: "absolute", inset: 0, pointerEvents: "none",
           opacity: ann && shown ? 1 : 0,
@@ -137,7 +153,7 @@ export function DnaTreeHero() {
                 fontSize: "9px", letterSpacing: "0.38em",
                 textTransform: "uppercase", color: S.gold,
                 margin: "0 0 8px", fontWeight: 400,
-                textShadow: "0 0 24px rgba(0,0,0,1)",
+                textShadow: "0 0 20px rgba(0,0,0,0.9)",
               }}>
                 {ann.label}
               </p>
