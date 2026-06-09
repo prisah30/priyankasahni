@@ -111,7 +111,7 @@ export function DnaTreeHero() {
           </span>
           <div style={{ display: "flex", gap: "32px" }}>
             {["Publications", "Contact"].map(l => (
-              <span key={l} style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", color: S.muted, fontWeight: 300 }}>
+              <span key={l} style={{ fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", color: S.cream, fontWeight: 400, opacity: 0.9 }}>
                 {l}
               </span>
             ))}
