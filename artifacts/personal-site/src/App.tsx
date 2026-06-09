@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-import Home from "@/pages/Home";
+import HomeV2 from "@/pages/HomeV2";
 import Contact from "@/pages/Contact";
 import Publications from "@/pages/Publications";
 
@@ -12,7 +12,7 @@ const queryClient = new QueryClient();
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={HomeV2} />
       <Route path="/contact" component={Contact} />
       <Route path="/publications" component={Publications} />
       <Route component={NotFound} />
