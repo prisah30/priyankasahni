@@ -86,14 +86,15 @@ function RawBreak({ text }: { text: string }) {
 }
 
 const navLinkStyle: React.CSSProperties = {
-  color: "#8a8070",
+  color: "#d4cfc6",
   fontSize: "10px",
   letterSpacing: "0.28em",
   textTransform: "uppercase",
   textDecoration: "none",
-  fontWeight: 300,
+  fontWeight: 400,
   transition: "color 0.3s",
   fontFamily: "'Inter', sans-serif",
+  textShadow: "0 1px 8px rgba(0,0,0,0.8)",
 };
 
 export default function HomeV2() {
