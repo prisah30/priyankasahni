@@ -116,7 +116,7 @@ export default function Home() {
       {/* ── HERO ── */}
       <section style={{ position: "relative", width: "100%", height: "100dvh", overflow: "hidden" }}>
         <img
-          src="/lab-hero.png"
+          src="/lab.png"
           alt="Laboratory"
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
         />
@@ -164,10 +164,10 @@ export default function Home() {
       <section
         style={{
           background: S.bg,
-          minHeight: "100dvh",
+          minHeight: "60dvh",
           display: "flex",
           alignItems: "center",
-          padding: "100px 40px",
+          padding: "72px 40px",
           position: "relative",
           overflow: "hidden",
         }}
@@ -194,8 +194,8 @@ export default function Home() {
       <RawBreak text="Being dismissed is not the same as being wrong." />
 
       {/* ── 02 — THE SCIENTIST ── */}
-      <section style={{ background: S.bg, minHeight: "100dvh", display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
-        <div style={{ flex: "1 1 360px", minHeight: "50vh", background: "#0f0d08", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "80px 40px", borderRight: `1px solid ${S.dim}` }}>
+      <section style={{ background: S.bg, minHeight: "60dvh", display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
+        <div style={{ flex: "1 1 360px", minHeight: "40vh", background: "#0f0d08", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "56px 40px", borderRight: `1px solid ${S.dim}` }}>
           <motion.div {...inView} style={{ textAlign: "center", maxWidth: "400px" }}>
             <p style={{ ...labelStyle, textAlign: "center" }}>Specialisations</p>
             <div style={{ display: "flex", flexDirection: "column", gap: "20px", marginTop: "32px" }}>
@@ -214,7 +214,7 @@ export default function Home() {
             </div>
           </motion.div>
         </div>
-        <div style={{ flex: "1 1 360px", padding: "100px 56px", display: "flex", alignItems: "center" }}>
+        <div style={{ flex: "1 1 360px", padding: "56px 56px", display: "flex", alignItems: "center" }}>
           <motion.div {...inView} style={{ maxWidth: "520px" }}>
             <p style={labelStyle}>The Scientist</p>
             <h2 style={{ ...headingStyle, fontSize: "clamp(30px, 4vw, 66px)" }}>
@@ -235,7 +235,7 @@ export default function Home() {
       <RawBreak text="The most important skill in science is not knowing. It is noticing." />
 
       {/* ── 03 — THE BRAND ── */}
-      <section style={{ background: S.bg, minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", padding: "100px 40px", position: "relative", overflow: "hidden" }}>
+      <section style={{ background: S.bg, minHeight: "60dvh", display: "flex", alignItems: "center", justifyContent: "center", padding: "72px 40px", position: "relative", overflow: "hidden" }}>
         <span aria-hidden style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", fontFamily: SERIF, fontSize: "clamp(200px, 35vw, 560px)", color: S.cream, opacity: 0.02, lineHeight: 1, userSelect: "none", pointerEvents: "none" }}>
           03
         </span>
@@ -263,7 +263,7 @@ export default function Home() {
       <RawBreak text="You need surface area. Breadth is not dilution — it is how pattern recognition works." />
 
       {/* ── 04 — AURA ── */}
-      <section style={{ background: S.bg, minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", padding: "100px 40px", position: "relative", overflow: "hidden" }}>
+      <section style={{ background: S.bg, minHeight: "60dvh", display: "flex", alignItems: "center", justifyContent: "center", padding: "72px 40px", position: "relative", overflow: "hidden" }}>
         <span aria-hidden style={{ position: "absolute", right: "-20px", top: "50%", transform: "translateY(-50%)", fontFamily: SERIF, fontSize: "clamp(200px, 35vw, 560px)", color: S.cream, opacity: 0.02, lineHeight: 1, userSelect: "none", pointerEvents: "none" }}>
           04
         </span>
@@ -298,7 +298,7 @@ export default function Home() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ background: "#0d0a08", padding: "60px 40px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "20px", borderTop: `1px solid ${S.dim}` }}>
+      <footer style={{ background: "#0d0a08", padding: "36px 40px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "20px", borderTop: `1px solid ${S.dim}` }}>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", color: S.dim, fontWeight: 300, margin: 0 }}>
           © 2026 Priyanka Sahni
         </p>
